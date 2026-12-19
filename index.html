@@ -396,7 +396,7 @@ footer{padding:clamp(56px,7vw,90px) 0 32px}
   <div class="hero-sticky">
     <div class="hero-frame">
       <div class="hero-media">
-        <img class="poster" src="video/capa-cinematico.jpg" alt="Planta baixa de um apartamento desenhada em traços cor de cobre" fetchpriority="high">
+        <picture><source media="(max-width:640px)" srcset="video/capa-cinematico-mobile.jpg"><img class="poster" src="video/capa-cinematico.jpg" alt="Planta baixa de um apartamento desenhada em traços cor de cobre" fetchpriority="high"></picture>
         <video id="heroVideo" muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
         <div class="scrim-light" id="scrimLight"></div>
         <div class="scrim-dark" id="scrimDark"></div>
@@ -794,7 +794,8 @@ const projects=[
   // Parte da rolagem em que o vídeo corre (o resto é pausa no último quadro, para o capítulo final)
   const VIDEO_END=.86;
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const SRC='video/hero-cinematico-scroll.mp4';
+  // Celular recebe uma versão vertical e mais leve (só a faixa central aparece na tela)
+  const SRC=matchMedia('(max-width:640px)').matches?'video/hero-cinematico-mobile.mp4':'video/hero-cinematico-scroll.mp4';
   const ss=(a,b,x)=>{const t=Math.min(Math.max((x-a)/(b-a),0),1);return t*t*(3-2*t)};
   if(reduce){return}
   // Aberto direto do computador (file://): o navegador bloqueia fetch, então carrega o arquivo direto.
