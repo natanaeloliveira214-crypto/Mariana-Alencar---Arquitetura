@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mariana Alencar — Arquitetura e Interiores</title>
+<meta name="description" content="Projetos de arquitetura e interiores para apartamentos na planta e consultoria online para todo o Brasil.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&family=Marcellus&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Paleta do site original (studioalencar.com) */
+  --bg:#F5F1EC; --sand:#E8E3DD; --sand-2:#E4DBCF; --surface:#FFFFFF;
+  --ink:#24231F; --ink-2:#46413E; --muted:#6E6762;
+  --line:#E4DBCF; --accent:#AE7C5A; --accent-text:#A26759; --accent-soft:#E8E3DD;
+  --green:#778875; --green-dark:#495A49; --dark:#495A49;
+  --radius-lg:28px; --radius:20px; --radius-sm:14px;
+  --pad:clamp(16px,2.2vw,28px);
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --img:"https://studioalencar.com/wp-content/uploads/2026/09/";
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:"Geist",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:0}
+.wrap{max-width:1320px;margin:0 auto;padding:0 var(--pad)}
+section{padding:clamp(72px,10vw,140px) 0}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-text)}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+h1,h2,h3{font-weight:500;letter-spacing:-.03em;line-height:1.05}
+h2{font-size:clamp(34px,5vw,64px)}
+h3{font-size:clamp(20px,2vw,26px);letter-spacing:-.02em;line-height:1.2}
+p.lead{font-size:clamp(16px,1.3vw,18px);color:var(--ink-2);max-width:46ch}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:6px 6px 6px 22px;border-radius:999px;font-weight:500;font-size:15px;cursor:pointer;border:0;transition:transform .25s var(--ease),background .25s var(--ease),color .25s}
+.btn .arr{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;transition:transform .35s var(--ease)}
+.btn:hover .arr{transform:rotate(-45deg)}
+.btn:active{transform:scale(.97)}
+.btn-dark{background:var(--green);color:#fff}.btn-dark .arr{background:#fff;color:var(--green-dark)}
+.btn-dark:hover{background:var(--green-dark)}
+.btn-light{background:#fff;color:var(--ink)}.btn-light .arr{background:var(--green);color:#fff}
+.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line);padding:6px 22px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* Nav */
+.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;width:min(1320px,calc(100% - 2*var(--pad)));display:flex;align-items:center;justify-content:space-between;padding:8px 10px 8px 20px;border-radius:999px;transition:background .35s,box-shadow .35s;color:var(--ink);background:rgba(245,241,236,.9);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 6px 30px rgba(36,35,31,.06)}
+.nav.solid{background:rgba(245,241,236,.94);box-shadow:0 6px 30px rgba(36,35,31,.1)}
+.brand{display:block;line-height:0}
+.brand img{height:78px;width:auto;margin:-14px 0 -14px -10px}
+.nav ul{display:flex;gap:4px;list-style:none}
+.nav ul a{padding:10px 14px;border-radius:999px;font-size:14px;transition:background .2s}
+.nav ul a:hover{background:rgba(127,127,127,.15)}
+.nav .btn{min-height:44px;font-size:14px}
+.menu-btn{display:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--sand);color:inherit;cursor:pointer;place-items:center}
+
+/* Hero */
+/* Hero cinematográfico (estilo da referência): vídeo de ponta a ponta, preso na tela enquanto a
+   rolagem avança o vídeo; capítulos de texto entram e saem em momentos definidos (data-a..data-d) */
+.hero{position:relative;height:620vh;padding:0}
+.hero-sticky{position:sticky;top:0;height:100svh;overflow:hidden}
+.hero-frame{position:relative;height:100%;background:#E6E0D6}
+.hero-media{position:absolute;inset:0}
+.hero-media video,.hero-media .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-media video{opacity:0;transition:opacity .6s}
+.hero-media video.ready{opacity:1}
+.scrim-light{position:absolute;inset:0;background:linear-gradient(90deg,rgba(245,241,236,.96) 0%,rgba(245,241,236,.88) 40%,rgba(245,241,236,.35) 62%,rgba(245,241,236,0) 78%)}
+.scrim-dark{position:absolute;inset:0;opacity:0;background:linear-gradient(180deg,rgba(20,18,15,.25) 0%,rgba(20,18,15,.1) 30%,rgba(20,18,15,.78) 100%),linear-gradient(90deg,rgba(20,18,15,.55),rgba(20,18,15,.05) 60%,rgba(20,18,15,.25))}
+.hero-copy{position:absolute;inset:0;pointer-events:none}
+.chapter{position:absolute;left:0;right:0;top:0;bottom:0;padding:110px clamp(22px,6vw,96px) clamp(40px,8vh,88px);display:flex;flex-direction:column;justify-content:center;opacity:0;pointer-events:none;will-change:opacity,transform,filter}
+.chapter.live{pointer-events:auto}
+.chapter.ink{color:var(--ink)}
+.chapter.light{color:#fff}
+.chapter .eyebrow{margin-bottom:clamp(14px,2.4vh,24px)}
+.chapter.light .eyebrow{color:#EADFD3}
+.cine{font-family:"Marcellus","Times New Roman",serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:1.02;font-size:clamp(34px,min(6.4vw,10vh),104px);max-width:14ch}
+.cine em{font-style:normal;color:var(--accent-text)}
+.chapter.light .cine em{color:#E9CDB6}
+.chapter p.sub{font-size:clamp(15px,1.25vw,18px);max-width:44ch;margin-top:clamp(14px,2.6vh,26px)}
+.chapter.ink p.sub{color:var(--ink-2)}
+.chapter.light p.sub{color:rgba(255,255,255,.9)}
+.chapter .cta{margin-top:clamp(18px,3.2vh,32px);display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.ch-final{justify-content:flex-end}
+.ch-final .row{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:end}
+.hero-progress{position:absolute;left:clamp(22px,6vw,96px);right:clamp(22px,6vw,96px);bottom:22px;display:flex;align-items:center;gap:16px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;transition:color .4s}
+.hero-progress .track{flex:1;height:1px;background:currentColor;opacity:.35;position:relative}
+.hero-progress .track i{position:absolute;left:0;top:-.5px;height:2px;width:0;background:var(--accent);opacity:1}
+.hero-progress.on-dark{color:#fff}
+.hero-progress{color:var(--ink-2)}
+.scroll-hint{display:flex;align-items:center;gap:12px;margin-top:clamp(18px,3.4vh,34px);font-size:13px;color:var(--muted)}
+.scroll-hint span{position:relative;width:1.5px;height:34px;background:var(--line);overflow:hidden;border-radius:2px}
+.scroll-hint span::after{content:"";position:absolute;left:0;top:-40%;width:100%;height:40%;background:var(--accent);animation:hint 1.8s var(--ease) infinite}
+@keyframes hint{to{top:100%}}
+.hero-stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.chip{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:12px 16px}
+.chip b{display:block;font-size:22px;font-weight:500;letter-spacing:-.02em;line-height:1.1}
+.chip span{font-size:12.5px;opacity:.85}
+.reveal-up{opacity:0;transform:translateY(24px);animation:up .9s var(--ease) forwards}
+@keyframes up{to{opacity:1;transform:none}}
+
+/* About */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);align-items:start;margin-top:40px}
+.scroll-text{font-size:clamp(26px,3.3vw,44px);line-height:1.18;letter-spacing:-.025em;font-weight:500;max-width:22ch}
+.scroll-text .w{color:#D2C8BC;transition:color .4s}
+.scroll-text .w.on{color:var(--ink)}
+.about-card{background:var(--surface);border-radius:var(--radius-lg);padding:10px;display:grid;grid-template-columns:.9fr 1.1fr;gap:10px}
+.about-card img{border-radius:var(--radius);width:100%;height:100%;object-fit:cover;aspect-ratio:3/4}
+.about-card .txt{padding:clamp(14px,2vw,26px);display:flex;flex-direction:column;gap:14px;color:var(--ink-2);font-size:15.5px}
+.about-card .sig{margin-top:auto;padding-top:18px;border-top:1px solid var(--line)}
+.about-card .sig b{display:block;color:var(--ink);font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:28px;line-height:1}
+.about-card .sig small{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(48px,6vw,88px);border-top:1px solid var(--line)}
+.stat{padding:28px 0 0;padding-right:20px}
+.stat b{display:block;font-size:clamp(44px,5.5vw,80px);font-weight:400;letter-spacing:-.05em;line-height:1}
+.stat span{color:var(--muted);font-size:15px}
+
+/* Services */
+.services{background:var(--dark);color:#F4F2EE;border-radius:var(--radius-lg);margin:0 10px}
+.services .eyebrow{color:#E4DBCF}
+.services .eyebrow::before{background:var(--accent)}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap}
+.sec-head p{max-width:40ch}
+.services .sec-head p{color:#DCE2DA}
+.svc-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,1.6vw,22px);margin-top:clamp(44px,6vw,72px)}
+.svc-card{position:relative;display:flex;flex-direction:column;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:calc(var(--radius-lg) - 4px);padding:10px;transition:background .5s var(--ease),border-color .5s var(--ease)}
+.svc-card:hover{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18)}
+.svc-media{position:relative;overflow:hidden;border-radius:calc(var(--radius-lg) - 10px);aspect-ratio:16/10}
+.svc-media img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.svc-card:hover .svc-media img{transform:scale(1.04)}
+.svc-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,24,20,.35) 0%,rgba(20,24,20,0) 40%)}
+.svc-meta{position:absolute;top:16px;left:16px;right:16px;z-index:1;display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#fff}
+.svc-meta .pill{padding:7px 12px;border-radius:999px;background:rgba(245,241,236,.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);letter-spacing:.08em;text-transform:none;font-size:12.5px}
+.svc-body{display:flex;flex-direction:column;flex:1;padding:clamp(22px,2.6vw,36px) clamp(14px,2vw,28px) clamp(14px,1.6vw,20px)}
+.svc-card h3{font-family:"Marcellus",serif;text-transform:uppercase;font-weight:400;font-size:clamp(24px,2.3vw,34px);line-height:1.08;letter-spacing:.005em;max-width:18ch}
+.svc-card .lead{font-family:"Instrument Serif",serif;font-style:italic;font-size:clamp(18px,1.5vw,21px);color:#E9CDB6;margin-top:10px}
+.svc-card .desc{color:#DCE2DA;margin-top:18px;max-width:50ch;font-size:15.5px;line-height:1.65}
+.svc-deliv{margin-top:28px}
+.svc-deliv h4,.svc-ideal h4{font-size:11.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#AFC0AD}
+.svc-deliv ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;column-gap:28px;margin-top:10px}
+.svc-deliv li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:15px;color:#F4F2EE}
+.svc-deliv li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent);flex:none}
+.svc-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-top:auto;padding-top:30px;flex-wrap:wrap}
+.svc-ideal{max-width:32ch}
+.svc-ideal p{font-size:14.5px;color:#DCE2DA;margin-top:6px;line-height:1.5}
+.svc-note{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:clamp(28px,3vw,40px);padding-top:24px;border-top:1px solid rgba(255,255,255,.12);color:#DCE2DA;font-size:15px}
+.svc-note a{color:#fff;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:5px}
+/* Portfolio */
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:transparent;font:inherit;font-size:14px;cursor:pointer;color:var(--ink-2);transition:all .25s}
+.filters button[aria-pressed="true"]{background:var(--green);color:#fff;border-color:var(--green)}
+/* Carrossel 3D (coverflow): o cartão ativo fica de frente; os vizinhos inclinam para trás em perspectiva */
+.cf{margin-top:40px}
+.cf-stage{position:relative;height:var(--cf-h,520px);perspective:1600px;overflow:hidden;display:flex;align-items:center;justify-content:center;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.cf-stage:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:var(--radius-lg)}
+.cf-track{position:relative;width:var(--cw,520px);height:var(--ch,390px);transform-style:preserve-3d}
+.cf-card{position:absolute;left:50%;top:50%;width:var(--cw,520px);height:var(--ch,390px);border:0;padding:0;margin:0;border-radius:var(--radius-lg);overflow:hidden;transform-style:preserve-3d;transform-origin:center;background:#2a2824;cursor:pointer;transition:transform .6s cubic-bezier(.22,1,.36,1),opacity .6s cubic-bezier(.22,1,.36,1);box-shadow:0 30px 60px -30px rgba(36,35,31,.45)}
+.cf-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.cf-card::after{content:"";position:absolute;inset:0;background:#1F1E1B;opacity:.4;transition:opacity .6s cubic-bezier(.22,1,.36,1);pointer-events:none}
+.cf-card.active{cursor:e-resize}
+.cf-card.active::after{opacity:0}
+.cf-card:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.cf-foot{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:28px;flex-wrap:wrap}
+.cf-cap{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;min-height:44px}
+.cf-cap .t{font-family:"Marcellus",serif;text-transform:uppercase;font-size:clamp(24px,2.6vw,34px);letter-spacing:.01em;line-height:1}
+.cf-cap .n{font-size:13px;letter-spacing:.14em;color:var(--muted)}
+.cf-nav{display:flex;gap:10px}
+.cf-nav button{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.cf-nav button:hover{background:var(--green);border-color:var(--green);color:#fff}
+.tag{font-size:12.5px;padding:6px 12px;border-radius:999px;background:var(--sand);color:var(--ink-2)}
+@media (prefers-reduced-motion:reduce){.cf-card,.cf-card::after{transition:none}}
+
+/* Process */
+.process-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(24px,5vw,80px);margin-top:16px}
+.process-left{position:sticky;top:110px;align-self:start}
+.process-left p{margin:22px 0 30px}
+.steps{display:flex;flex-direction:column;gap:10px}
+.step{background:var(--surface);border-radius:var(--radius);padding:28px;display:grid;grid-template-columns:56px 1fr;gap:18px;align-items:start}
+.step .num{width:44px;height:44px;border-radius:50%;background:var(--sand);color:var(--accent-text);display:grid;place-items:center;font-size:14px;font-weight:600}
+.step p{color:var(--ink-2);margin-top:6px}
+.proc-rail,.proc-count{display:none}
+/* Processo guiado pela rolagem: a seção fica fixa e as etapas passam uma a uma */
+#processo.proc-on{height:calc(100svh + 5 * 62vh);padding:0}
+.proc-on .proc-sticky{position:sticky;top:0;height:100svh;display:flex;align-items:center;padding-top:84px;overflow:hidden}
+.proc-on .process-grid{width:100%;margin-top:0;align-items:center}
+.proc-on .process-left{position:static}
+.proc-on .proc-rail{display:block;list-style:none;margin-top:38px;position:relative;padding-left:22px;max-width:340px}
+.proc-rail::before,.proc-rail i{content:"";position:absolute;left:0;top:6px;bottom:6px;width:1px;background:var(--line)}
+.proc-rail i{background:var(--accent);bottom:auto;height:0;transition:height .2s linear}
+.proc-rail li{padding:7px 0}
+.proc-rail button{all:unset;cursor:pointer;display:flex;gap:14px;align-items:baseline;font-size:15px;color:var(--muted);transition:color .4s}
+.proc-rail button span{font-size:12px;letter-spacing:.12em;min-width:20px}
+.proc-rail button:hover{color:var(--ink-2)}
+.proc-rail li.on button{color:var(--ink)}
+.proc-rail li.on button span{color:var(--accent-text)}
+.proc-rail button:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+.proc-on .steps{position:relative;height:min(480px,60vh);gap:0;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 72%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 72%,transparent 100%)}
+.proc-on .step{position:absolute;left:0;right:0;top:50%;margin:0;opacity:0;will-change:transform,opacity;display:block;padding:clamp(28px,3.4vw,48px);border-radius:var(--radius-lg);box-shadow:0 40px 80px -50px rgba(36,35,31,.35);transform-origin:50% 0}
+.proc-on .step.rv{transition:none}
+.proc-on .step .num{width:auto;height:auto;background:none;border-radius:0;display:block;font-family:"Marcellus",serif;font-weight:400;font-size:clamp(56px,6.4vw,96px);line-height:.9;color:var(--sand-2);transition:color .5s}
+.proc-on .step.on .num{color:var(--accent)}
+.proc-on .step h3{font-family:"Marcellus",serif;text-transform:uppercase;font-weight:400;font-size:clamp(24px,2.4vw,36px);margin-top:clamp(18px,2.4vw,30px);letter-spacing:.005em}
+.proc-on .step p{font-size:clamp(15.5px,1.2vw,18px);max-width:40ch;margin-top:12px;line-height:1.6}
+@media (max-width:1024px){
+  .proc-on .proc-sticky{align-items:flex-start;padding-top:104px}
+  .proc-on .process-grid{grid-template-columns:1fr;gap:18px}
+  .proc-on .process-left .lead,.proc-on .process-left .btn,.proc-on .proc-rail{display:none}
+  .proc-on .proc-count{display:block;margin-top:14px;font-size:13px;letter-spacing:.16em;color:var(--muted)}
+  .proc-on .steps{height:min(400px,52vh)}
+}
+@media (max-width:640px){
+  .proc-on .process-left h2{font-size:clamp(30px,8.4vw,38px)}
+  .proc-on .steps{height:min(340px,50vh)}
+}
+
+/* CTA band */
+.band{padding:10px}
+.band-frame{position:relative;border-radius:var(--radius-lg);overflow:hidden;color:#fff;padding:clamp(40px,8vw,120px) clamp(22px,5vw,72px);min-height:520px;display:flex;align-items:flex-end}
+.band-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.band-frame::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,18,15,.78),rgba(20,18,15,.25))}
+.band-frame>div{position:relative;z-index:1;max-width:720px}
+.band h2{font-size:clamp(32px,4.6vw,60px)}
+.band p{color:rgba(255,255,255,.85);margin:20px 0 30px;max-width:50ch}
+
+/* Contact */
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(24px,5vw,80px);margin-top:16px}
+.contact-left p{margin:20px 0 32px}
+.alt-card{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--surface);border-radius:var(--radius);padding:22px 24px;transition:transform .3s var(--ease)}
+.alt-card:hover{transform:translateY(-2px)}
+.alt-card small{display:block;color:var(--muted);font-size:14px}
+.alt-card .arr{width:44px;height:44px;border-radius:50%;background:var(--sand);color:var(--green-dark);display:grid;place-items:center;flex:none}
+form{background:var(--surface);border-radius:var(--radius-lg);padding:clamp(22px,3vw,40px);display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field.full{grid-column:1/-1}
+label{font-size:14px;font-weight:500}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid transparent;border-radius:var(--radius-sm);padding:14px 16px;min-height:50px;transition:border .2s,background .2s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);background:#fff}
+textarea{resize:vertical;min-height:120px}
+.err{font-size:13px;color:#B42318;min-height:0}
+.field.invalid input,.field.invalid select{border-color:#B42318}
+.form-foot{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.form-foot small{color:var(--muted);font-size:13px;max-width:36ch}
+.ok{grid-column:1/-1;display:none;padding:16px;border-radius:var(--radius-sm);background:#E7ECE6;color:var(--green-dark);font-size:15px}
+
+/* Botão + janela de conversa do WhatsApp */
+.wa-float{position:fixed;right:20px;bottom:20px;z-index:80;width:60px;height:60px;border-radius:50%;border:0;cursor:pointer;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(18,140,74,.55);transition:transform .25s var(--ease),background .25s}
+.wa-float:hover{transform:scale(1.06)}
+.wa-float:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wa-float .x{display:none}
+.wa-float[aria-expanded="true"]{background:#1FAE57}
+.wa-float[aria-expanded="true"] .x{display:block}
+.wa-float[aria-expanded="true"] .logo-wa{display:none}
+.wa-float::after{content:"";position:absolute;top:3px;right:3px;width:12px;height:12px;border-radius:50%;background:#E74C3C;border:2px solid #fff}
+.wa-float.seen::after{display:none}
+.wa-chat{position:fixed;right:20px;bottom:94px;z-index:80;width:min(380px,calc(100vw - 32px));max-height:calc(100svh - 130px);display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:#F0F2F5;box-shadow:0 30px 70px -20px rgba(20,18,15,.45),0 0 0 1px rgba(0,0,0,.05);font-family:"Geist",system-ui,sans-serif;transform-origin:bottom right;opacity:0;transform:translateY(14px) scale(.96);pointer-events:none;visibility:hidden;transition:opacity .28s var(--ease),transform .35s var(--ease),visibility 0s .35s}
+.wa-chat.open{opacity:1;transform:none;pointer-events:auto;visibility:visible;transition:opacity .28s var(--ease),transform .35s var(--ease)}
+.wa-head{display:flex;align-items:center;gap:12px;padding:12px 14px;background:#F0F2F5;border-bottom:1px solid rgba(0,0,0,.06)}
+.wa-head button{all:unset;cursor:pointer;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#54656F;flex:none}
+.wa-head button:hover{background:rgba(0,0,0,.06)}
+.wa-head button:focus-visible{outline:2px solid #25D366}
+.wa-av{width:44px;height:44px;border-radius:50%;background:#F5F1EC;border:2px solid #25D366;display:grid;place-items:center;overflow:hidden;flex:none}
+.wa-av img{width:120%;max-width:none;height:auto}
+.wa-head b{display:block;font-weight:600;font-size:15.5px;color:#111B21;line-height:1.2}
+.wa-head small{font-size:12.5px;color:#667781}
+.wa-body{flex:1;overflow:auto;padding:16px 14px 18px;background:#EFEAE2;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:200px}
+.wa-day{align-self:center;font-size:11.5px;letter-spacing:.06em;color:#54656F;background:#fff;padding:5px 12px;border-radius:8px;box-shadow:0 1px .5px rgba(0,0,0,.1);margin-bottom:8px}
+.wa-msg{position:relative;max-width:86%;background:#fff;color:#111B21;font-size:14.5px;line-height:1.4;padding:7px 10px 8px;border-radius:0 9px 9px 9px;box-shadow:0 1px .5px rgba(0,0,0,.12);opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s var(--ease)}
+.wa-msg.first::before{content:"";position:absolute;left:-7px;top:0;border-top:9px solid #fff;border-left:8px solid transparent}
+.wa-msg+.wa-msg{border-radius:9px}
+.wa-msg time{float:right;font-size:11px;color:#667781;margin:7px 0 -4px 12px}
+.wa-msg.in{opacity:1;transform:none}
+.wa-typing{background:#fff;border-radius:0 9px 9px 9px;padding:11px 14px;display:none;gap:4px;box-shadow:0 1px .5px rgba(0,0,0,.12)}
+.wa-typing.on{display:flex}
+.wa-typing i{width:7px;height:7px;border-radius:50%;background:#A7B0B5;animation:waDot 1s infinite}
+.wa-typing i:nth-child(2){animation-delay:.15s}.wa-typing i:nth-child(3){animation-delay:.3s}
+@keyframes waDot{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+.wa-opts{padding:12px 12px 8px;display:flex;flex-direction:column;gap:8px;background:#F0F2F5}
+.wa-opts a{display:flex;align-items:center;justify-content:center;position:relative;min-height:46px;padding:10px 36px;background:#fff;border-radius:10px;border:1px solid rgba(0,0,0,.06);color:#008069;font-weight:600;font-size:14.5px;text-align:center;transition:background .2s,border-color .2s}
+.wa-opts a::after{content:"›";position:absolute;right:16px;top:50%;transform:translateY(-52%);font-size:22px;font-weight:400;color:#8696A0}
+.wa-opts a:hover{background:#F7FBF9;border-color:rgba(0,128,105,.25)}
+.wa-opts a:focus-visible{outline:2px solid #25D366;outline-offset:1px}
+.wa-legal{font-size:11px;color:#8696A0;text-align:center;padding:2px 14px 12px;background:#F0F2F5}
+@media (max-width:640px){.wa-float{right:16px;bottom:16px;width:56px;height:56px}.wa-chat{right:16px;bottom:84px}}
+@media (prefers-reduced-motion:reduce){.wa-chat,.wa-msg{transition:none}.wa-typing i{animation:none}}
+
+/* Rodapé */
+footer{padding:clamp(56px,7vw,90px) 0 32px}
+.foot-top{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:clamp(28px,5vw,72px);align-items:start;padding-bottom:clamp(36px,5vw,56px)}
+.foot-brand img{width:clamp(170px,16vw,210px);height:auto;margin:-14px 0 -8px -10px}
+.foot-brand p{color:var(--muted);font-size:15px;max-width:34ch;margin-top:14px;line-height:1.6}
+.foot-col h4{font-size:11.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.foot-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.foot-col a{color:var(--ink-2);font-size:15px;display:inline-flex;align-items:center;gap:10px;transition:color .2s}
+.foot-col a:hover{color:var(--accent-text)}
+.foot-col svg{width:18px;height:18px;flex:none}
+.foot-ig{display:inline-flex!important;padding:10px 16px 10px 12px;border:1px solid var(--line);border-radius:999px;margin-top:4px}
+.foot-ig:hover{border-color:var(--accent)}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:12px 20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:24px;padding-right:84px;color:var(--muted);font-size:13.5px}
+.foot a:hover{color:var(--ink)}
+@media (max-width:820px){.foot-top{grid-template-columns:1fr 1fr}.foot-brand{grid-column:1/-1}}
+@media (max-width:480px){.foot-top{grid-template-columns:1fr}.foot{flex-direction:column;align-items:flex-start}}
+/* Reveal on scroll */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+/* Responsive */
+@media (max-width:1024px){
+  .nav ul{display:none}
+  .menu-btn{display:grid}
+  .nav .btn{display:none}
+  .nav.open ul{display:flex;flex-direction:column;position:absolute;top:calc(100% + 8px);left:0;right:0;background:var(--bg);color:var(--ink);border-radius:24px;padding:10px;box-shadow:0 20px 50px rgba(0,0,0,.12)}
+  .nav.open ul a{display:block;padding:14px 16px;font-size:16px}
+  .about-grid,.process-grid,.contact-grid{grid-template-columns:1fr}
+  .process-left{position:static}
+  .svc-grid{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .brand img{height:62px;margin:-10px 0 -10px -10px}
+  .about-card{grid-template-columns:1fr}
+  .about-card img{aspect-ratio:4/4.4}
+  .stats{grid-template-columns:1fr;}
+  .stat{padding:20px 0;border-bottom:1px solid var(--line)}
+  .cf-foot{flex-direction:column;align-items:flex-start}
+  .cf-nav{align-self:stretch;justify-content:space-between}
+  .svc-deliv ul{column-gap:18px}
+  .svc-deliv li{font-size:14.5px}
+  .svc-foot .btn{width:100%;justify-content:space-between}
+  form{grid-template-columns:1fr}
+  /* Celular: vídeo em cima, texto embaixo sobre o creme (sempre legível) */
+  .hero{height:460vh}
+  .hero-sticky{padding:84px 10px 10px;background:var(--bg)}
+  .hero-frame{background:transparent;display:flex;flex-direction:column}
+  .hero-media{position:relative;inset:auto;flex:0 0 44%;border-radius:var(--radius-lg);overflow:hidden;background:#E6E0D6}
+  .scrim-light,.scrim-dark{display:none}
+  .hero-copy{position:relative;inset:auto;flex:1}
+  .chapter{padding:22px 6px 34px;justify-content:flex-start}
+  .chapter.light{color:var(--ink)}
+  .chapter.light .eyebrow{color:var(--accent-text)}
+  .chapter.light .cine em{color:var(--accent-text)}
+  .chapter.light p.sub{color:var(--ink-2)}
+  .chapter .eyebrow{margin-bottom:10px}
+  .cine{font-size:clamp(30px,9vw,40px)}
+  .chapter p.sub{font-size:15px;margin-top:12px}
+  .chapter .cta{margin-top:16px}
+  .scroll-hint{display:none}
+  .ch-final .row{grid-template-columns:1fr;gap:0}
+  .ch-final .btn-light{background:var(--green);color:#fff}
+  .ch-final .btn-light .arr{background:#fff;color:var(--green-dark)}
+  .hero-progress,.hero-progress.on-dark{left:16px;right:16px;bottom:14px;color:var(--ink-2)}
+  .hero-stats{flex-wrap:nowrap;gap:6px;margin-top:16px}
+  .chip{flex:1;padding:10px 10px;background:#fff;border-color:var(--line);color:var(--ink)}
+  .chip b{font-size:17px}
+  .chip span{font-size:11px;line-height:1.3;display:block}
+}
+@media (min-width:641px) and (max-height:760px){
+  .scroll-hint{display:none}
+}
+@media (min-width:641px) and (max-height:620px){
+  .chapter p.sub,.hero-stats{display:none}
+}
+@media (max-width:640px) and (max-height:720px){
+  .chapter p.sub,.hero-stats{display:none}
+}
+@media (max-width:1024px) and (min-width:641px){
+  .ch-final .row{grid-template-columns:1fr;gap:8px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv,.reveal-up{opacity:1;transform:none}
+  .hero{height:auto}
+  .hero-sticky{position:relative}
+  .hero-media video,.scroll-hint,.hero-progress,.chapter:not(:first-child){display:none}
+  .chapter:first-child{opacity:1}
+  .scroll-text .w{color:var(--ink)}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a href="#home" class="brand" aria-label="Mariana Alencar Arquitetura e Interiores — início">
+    <img src="https://studioalencar.com/wp-content/uploads/2026/09/Marca-d_agua-09-1-e1789504708812.png" alt="Mariana Alencar Arquitetura e Interiores" width="620" height="333">
+  </a>
+  <ul id="menu">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#portfolio">Portfólio</a></li>
+    <li><a href="#processo">Processo</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <a href="#contato" class="btn btn-dark">Solicitar orçamento <span class="arr"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+  <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+    <svg class="i" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg>
+  </button>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-sticky">
+    <div class="hero-frame">
+      <div class="hero-media">
+        <img class="poster" src="video/capa-cinematico.jpg" alt="Planta baixa de um apartamento desenhada em traços cor de cobre" fetchpriority="high">
+        <video id="heroVideo" muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+        <div class="scrim-light" id="scrimLight"></div>
+        <div class="scrim-dark" id="scrimDark"></div>
+      </div>
+      <!-- Capítulos: data-a/b = entra (de a até b), data-c/d = sai (de c até d), em fração da rolagem do topo -->
+      <div class="hero-copy">
+        <div class="chapter ink live" data-a="-1" data-b="-1" data-c=".1" data-d=".16">
+          <span class="eyebrow reveal-up">Arquitetura e interiores</span>
+          <h1 class="cine reveal-up" style="animation-delay:.1s">Seu apartamento <em>na planta</em></h1>
+          <p class="sub reveal-up" style="animation-delay:.2s">Projetos que aproveitam cada metro quadrado, com soluções funcionais, acolhedoras e feitas para você.</p>
+          <div class="cta reveal-up" style="animation-delay:.3s"><a href="#contato" class="btn btn-dark">Solicitar orçamento <span class="arr"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+          <div class="scroll-hint reveal-up" style="animation-delay:.5s"><span></span>Role para ver a planta ganhar vida</div>
+        </div>
+        <div class="chapter ink" data-a=".29" data-b=".33" data-c=".44" data-d=".49" aria-hidden="true">
+          <span class="eyebrow">01 — Planejamento</span>
+          <p class="cine">Planejado <em>antes</em> das chaves</p>
+          <p class="sub">Layout, materiais, iluminação e marcenaria definidos com antecedência, sem decisões apressadas.</p>
+        </div>
+        <div class="chapter light" data-a=".55" data-b=".59" data-c=".68" data-d=".73" aria-hidden="true">
+          <span class="eyebrow">02 — Projeto</span>
+          <p class="cine">Cada metro quadrado <em>pensado</em></p>
+          <p class="sub">Ambientes funcionais, acolhedores e atemporais, traduzidos da sua rotina.</p>
+        </div>
+        <div class="chapter light ch-final" data-a=".82" data-b=".9" data-c="2" data-d="3">
+          <div class="row">
+            <div>
+              <span class="eyebrow">03 — Seu lar</span>
+              <p class="cine">Do papel <em>ao lar</em></p>
+            </div>
+            <div>
+              <p class="sub">Planeje antes da entrega das chaves e receba seu apartamento sabendo exatamente como ele vai ficar.</p>
+              <div class="cta"><a href="#contato" class="btn btn-light">Solicitar orçamento <span class="arr"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+              <div class="hero-stats">
+                <div class="chip"><b>+10</b><span>anos de experiência</span></div>
+                <div class="chip"><b>+150</b><span>clientes atendidos</span></div>
+                <div class="chip"><b>Brasil</b><span>atendimento online</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-progress" id="heroProgress" aria-hidden="true"><span id="heroStep">01 / Planta</span><span class="track"><i id="heroBar"></i></span><span>Role</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="wrap">
+    <span class="eyebrow">Sobre</span>
+    <div class="about-grid">
+      <p class="scroll-text" id="scrollText">Planejamento para transformar possibilidades em um lar com identidade.</p>
+      <div class="about-card rv">
+        <img src="https://studioalencar.com/wp-content/uploads/2026/09/DSC_9770-1-scaled.jpg" alt="Retrato da arquiteta Mariana Alencar sentada em poltrona de madeira" loading="lazy">
+        <div class="txt">
+          <p>Sou <strong style="color:var(--ink);font-weight:500">Mariana Alencar</strong>, arquiteta e designer de interiores. Desenvolvo projetos pensados para aproveitar cada metro quadrado, traduzindo rotina, necessidades e estilo em ambientes funcionais, acolhedores e atemporais.</p>
+          <p>Para quem comprou na planta, começar com antecedência permite decidir com mais segurança e chegar à entrega das chaves sabendo exatamente como transformar o imóvel.</p>
+          <p>E, pela consultoria online, esse acompanhamento acontece de qualquer lugar do Brasil.</p>
+          <div class="sig"><b>Mariana Alencar</b><small>Arquitetura e Interiores</small></div>
+        </div>
+      </div>
+    </div>
+    <div class="stats rv">
+      <div class="stat"><b data-count="10">+0</b><span>anos de experiência</span></div>
+      <div class="stat"><b data-count="150">+0</b><span>clientes atendidos</span></div>
+      <div class="stat"><b>100%</b><span>online, para todo o Brasil</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section id="servicos" class="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">Serviços</span>
+        <h2 style="margin-top:18px">Soluções pensadas para <span class="serif">transformar</span> o seu espaço.</h2>
+      </div>
+      <p>Do projeto completo à orientação à distância, cada serviço é conduzido com clareza, cuidado e atenção aos detalhes.</p>
+    </div>
+    <div class="svc-grid">
+      <article class="svc-card rv">
+        <div class="svc-media">
+          <div class="svc-meta"><span>01</span><span class="pill">Projeto completo</span></div>
+          <img src="video/servico-planta.jpg" alt="Maquete branca de um apartamento planejado na planta" loading="lazy">
+        </div>
+        <div class="svc-body">
+          <h3>Projeto para apartamento na planta</h3>
+          <p class="lead">Seu imóvel pronto para virar lar desde a entrega das chaves.</p>
+          <p class="desc">Planeje antes da entrega das chaves e evite decisões apressadas, desperdícios e retrabalho. Desenvolvemos tudo o que é necessário para que o imóvel esteja preparado para se tornar o seu lar.</p>
+          <div class="svc-deliv">
+            <h4>O que está incluído</h4>
+            <ul><li>Layout</li><li>Conceito</li><li>Materiais</li><li>Iluminação</li><li>Marcenaria</li><li>Detalhamento</li></ul>
+          </div>
+          <div class="svc-foot">
+            <div class="svc-ideal"><h4>Ideal para</h4><p>Quem comprou na planta e quer receber as chaves com tudo definido.</p></div>
+            <a href="#contato" class="btn btn-light">Solicitar orçamento <span class="arr"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+          </div>
+        </div>
+      </article>
+      <article class="svc-card rv">
+        <div class="svc-media">
+          <div class="svc-meta"><span>02</span><span class="pill">100% online</span></div>
+          <img src="video/servico-consultoria.jpg" alt="Sala de estar acolhedora com sofá claro, cortinas de linho e luz natural" loading="lazy">
+        </div>
+        <div class="svc-body">
+          <h3>Consultoria de interiores online</h3>
+          <p class="lead">Orientação profissional, prática e de qualquer lugar.</p>
+          <p class="desc">Para quem quer transformar um ambiente com orientação profissional, de forma prática e totalmente online. Você recebe direcionamento para deixar seu espaço mais funcional e harmonioso.</p>
+          <div class="svc-deliv">
+            <h4>O que está incluído</h4>
+            <ul><li>Layout</li><li>Mobiliário</li><li>Cores</li><li>Decoração</li><li>Iluminação</li></ul>
+          </div>
+          <div class="svc-foot">
+            <div class="svc-ideal"><h4>Ideal para</h4><p>Quem quer renovar um ambiente com segurança, de qualquer cidade.</p></div>
+            <a href="#contato" class="btn btn-light">Agendar consultoria <span class="arr"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+          </div>
+        </div>
+      </article>
+    </div>
+    <div class="svc-note rv">
+      <span>Não sabe qual serviço é o ideal para o seu momento?</span>
+      <a href="#contato">Conte sobre o seu imóvel e a gente orienta</a>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFÓLIO -->
+<section id="portfolio">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">Projetos</span>
+        <h2 style="margin-top:18px">Projetos pensados <span class="serif">para viver melhor.</span></h2>
+      </div>
+      <div class="filters" role="group" aria-label="Filtrar projetos">
+        <button aria-pressed="true" data-f="all">Todos</button>
+        <button aria-pressed="false" data-f="Residencial">Residencial</button>
+        <button aria-pressed="false" data-f="Comercial">Comercial</button>
+      </div>
+    </div>
+    <div class="cf rv">
+      <div class="cf-stage" id="cfStage" tabindex="0" role="group" aria-roledescription="carrossel" aria-label="Projetos — use as setas do teclado para navegar">
+        <div class="cf-track" id="cfTrack"></div>
+      </div>
+      <div class="cf-foot">
+        <div class="cf-cap" aria-live="polite"><span class="t" id="cfTitle"></span><span class="tag" id="cfTag"></span><span class="n" id="cfNum"></span></div>
+        <div class="cf-nav">
+          <button type="button" id="cfPrev" aria-label="Projeto anterior"><svg class="i" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></button>
+          <button type="button" id="cfNext" aria-label="Próximo projeto"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESSO -->
+<section id="processo" style="padding-top:0">
+ <div class="proc-sticky">
+  <div class="wrap process-grid">
+    <div class="process-left">
+      <span class="eyebrow">Processo</span>
+      <h2 style="margin-top:18px">Do apartamento no papel ao <span class="serif">espaço que você imaginou.</span></h2>
+      <p class="lead">Um processo claro e organizado para você acompanhar cada decisão com segurança, mesmo à distância.</p>
+      <a href="#contato" class="btn btn-dark">Solicite sua consulta <span class="arr"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <ol class="proc-rail" id="procRail" aria-label="Etapas do processo"><i aria-hidden="true"></i></ol>
+      <p class="proc-count" id="procCount" aria-hidden="true">01 / 05</p>
+    </div>
+    <ol class="steps" style="list-style:none">
+      <li class="step rv"><span class="num">01</span><div><h3>Primeiro contato</h3><p>Entendemos seu imóvel, momento, necessidades e expectativas.</p></div></li>
+      <li class="step rv"><span class="num">02</span><div><h3>Briefing e análise</h3><p>Conhecemos sua rotina, estilo e tudo o que o projeto precisa resolver.</p></div></li>
+      <li class="step rv"><span class="num">03</span><div><h3>Conceito e layout</h3><p>Definimos a distribuição dos ambientes, a estética e as principais soluções.</p></div></li>
+      <li class="step rv"><span class="num">04</span><div><h3>Desenvolvimento</h3><p>Detalhamos materiais, mobiliário, iluminação, marcenaria e demais escolhas.</p></div></li>
+      <li class="step rv"><span class="num">05</span><div><h3>Projeto final</h3><p>Você recebe tudo o que precisa para transformar o projeto em realidade.</p></div></li>
+    </ol>
+  </div>
+ </div>
+</section>
+
+<!-- CTA BAND -->
+<section class="band" style="padding-top:0;padding-bottom:0">
+  <div class="band-frame rv">
+    <img src="https://studioalencar.com/wp-content/uploads/2026/09/SALA-BRISAS-DO-MONTE-1.png" alt="" loading="lazy">
+    <div>
+      <h2>Seu apartamento ainda está na planta. <span class="serif">Mas o seu lar já pode começar agora.</span></h2>
+      <p>Planeje cada detalhe com antecedência e transforme a entrega das chaves no começo de uma casa realmente pensada para você.</p>
+      <a href="#contato" class="btn btn-light">Vamos conversar <span class="arr"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato">
+  <div class="wrap contact-grid">
+    <div class="contact-left">
+      <span class="eyebrow">Vamos conversar</span>
+      <h2 style="margin-top:18px">Vamos começar <span class="serif">seu projeto?</span></h2>
+      <p class="lead">Conte um pouco sobre o que você precisa. A Mariana entrará em contato para entender seu momento e indicar a melhor solução.</p>
+      <a class="alt-card" href="https://studioalencar.com/fornecedor/">
+        <div><b style="font-weight:500">Sou fornecedor ou profissional</b><small>Acesse o espaço destinado a parceiros e fornecedores.</small></div>
+        <span class="arr"><svg class="i" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+      </a>
+    </div>
+    <form id="form" novalidate>
+      <div class="field"><label for="nome">Nome</label><input id="nome" name="nome" autocomplete="name" required><span class="err" aria-live="polite"></span></div>
+      <div class="field"><label for="tel">WhatsApp</label><input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000" required><span class="err" aria-live="polite"></span></div>
+      <div class="field"><label for="servico">Serviço</label>
+        <select id="servico" name="servico" required><option value="">Selecione</option><option>Projeto para apartamento na planta</option><option>Consultoria de interiores online</option><option>Ainda não sei</option></select><span class="err" aria-live="polite"></span></div>
+      <div class="field"><label for="cidade">Cidade / UF</label><input id="cidade" name="cidade" autocomplete="address-level2"></div>
+      <div class="field full"><label for="msg">Conte sobre o seu imóvel <span style="color:var(--muted);font-weight:400">(opcional)</span></label><textarea id="msg" name="msg" placeholder="Metragem, previsão de entrega das chaves, ambientes que deseja projetar…"></textarea></div>
+      <div class="ok" id="ok" role="status">Abrimos o WhatsApp com sua mensagem pronta — é só tocar em enviar.</div>
+      <div class="form-foot">
+        <small>Ao enviar, o WhatsApp abre com suas respostas já preenchidas. Seus dados são usados apenas para este contato.</small>
+        <button class="btn btn-dark" type="submit">Enviar pelo WhatsApp <span class="arr"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a href="#home" aria-label="Mariana Alencar Arquitetura e Interiores — voltar ao início"><img src="https://studioalencar.com/wp-content/uploads/2026/09/Marca-d_agua-09-1-e1789504708812.png" alt="Mariana Alencar Arquitetura e Interiores" width="620" height="333" loading="lazy"></a>
+        <p>Projetos de arquitetura e interiores para apartamentos na planta, com atendimento em todo o Brasil.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Navegação</h4>
+        <ul><li><a href="#sobre">Sobre</a></li><li><a href="#servicos">Serviços</a></li><li><a href="#portfolio">Portfólio</a></li><li><a href="#processo">Processo</a></li><li><a href="#contato">Contato</a></li></ul>
+      </div>
+      <div class="foot-col">
+        <h4>Contato</h4>
+        <ul>
+          <li><a class="foot-ig" href="https://www.instagram.com/marianaalencararquiteta/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".9" fill="currentColor" stroke="none"/></svg>@marianaalencararquiteta</a></li>
+          <li><a href="#" data-wa="Olá, Mariana! Vim pelo site e gostaria de conversar." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.05 2.7a9.36 9.36 0 0 0-8.04 14.15L3 21l4.27-1.12A9.36 9.36 0 1 0 12.05 2.7zm0 17.1a7.75 7.75 0 0 1-3.95-1.08l-.28-.17-2.53.66.68-2.47-.18-.29a7.76 7.76 0 1 1 6.26 3.35zm4.26-5.8c-.23-.12-1.38-.68-1.6-.76-.21-.08-.37-.12-.53.12-.15.23-.6.76-.74.92-.14.15-.27.17-.5.06-.24-.12-1-.37-1.9-1.17-.7-.62-1.17-1.4-1.3-1.63-.14-.24-.02-.37.1-.48.1-.11.23-.28.35-.41.12-.14.16-.24.24-.4.08-.15.04-.29-.02-.4-.06-.12-.53-1.28-.73-1.75-.19-.46-.39-.4-.53-.4h-.45c-.16 0-.41.06-.63.29-.21.24-.82.8-.82 1.96 0 1.15.84 2.27.96 2.43.12.15 1.66 2.53 4.02 3.55.56.24 1 .39 1.34.5.56.18 1.08.15 1.48.09.45-.07 1.38-.57 1.58-1.11.2-.55.2-1.02.14-1.12-.06-.1-.22-.16-.45-.28z"/></svg>(18) 98138-1652</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot">
+      <span>© <span id="ano">2026</span> Mariana Alencar Arquitetura e Interiores. Todos os direitos reservados.</span>
+      <a href="#home">Voltar ao topo ↑</a>
+    </div>
+  </div>
+</footer>
+
+<div class="wa-chat" id="waChat" role="dialog" aria-modal="false" aria-labelledby="waName" aria-hidden="true">
+  <div class="wa-head">
+    <button type="button" id="waBack" aria-label="Fechar conversa"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <span class="wa-av"><img src="https://studioalencar.com/wp-content/uploads/2026/09/Marca-d_agua-09-1-e1789504708812.png" alt=""></span>
+    <div style="flex:1;min-width:0"><b id="waName">Mariana Alencar Arquitetura</b><small>online</small></div>
+    <button type="button" id="waClose" aria-label="Fechar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="wa-body" aria-live="polite">
+    <span class="wa-day">HOJE</span>
+    <p class="wa-msg first" id="waM1"><span id="waHello">Olá!</span> Que bom ter você por aqui. 👋<time></time></p>
+    <p class="wa-msg" id="waM2">Antes de começarmos, como podemos ajudar?<time></time></p>
+    <div class="wa-typing" id="waTyping" aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>
+  <div class="wa-opts">
+    <a href="#" target="_blank" rel="noopener" data-wa="Olá, Mariana! Vim pelo site e quero solicitar um orçamento.">Quero solicitar um orçamento</a>
+    <a href="#" target="_blank" rel="noopener" data-wa="Olá! Sou fornecedor/parceiro e gostaria de falar com a Mariana Alencar Arquitetura.">Sou fornecedor ou parceiro</a>
+    <a href="#" target="_blank" rel="noopener" data-wa="Olá! Vim pelo site e tenho interesse em trabalhar na Mariana Alencar Arquitetura.">Quero trabalhar na empresa</a>
+  </div>
+  <p class="wa-legal">Ao continuar, você concorda em receber contato pelo WhatsApp.</p>
+</div>
+
+<button type="button" id="waFloat" class="wa-float" aria-label="Abrir conversa no WhatsApp" aria-expanded="false" aria-controls="waChat">
+  <svg class="x" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  <svg class="logo-wa" viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.57.94.95-3.48-.22-.36a9.43 9.43 0 0 1-1.45-5.03c0-5.2 4.24-9.44 9.45-9.44a9.38 9.38 0 0 1 6.68 2.77 9.38 9.38 0 0 1 2.76 6.68c0 5.21-4.24 9.44-9.45 9.44zm8.04-17.48A11.3 11.3 0 0 0 12.05.7C5.78.7.68 5.8.68 12.06c0 2 .52 3.96 1.52 5.68L.6 23.3l5.7-1.5a11.33 11.33 0 0 0 5.43 1.38h.01c6.26 0 11.36-5.1 11.37-11.36 0-3.04-1.18-5.89-3.32-8.03z"/></svg>
+</button>
+
+<script>
+// Número do WhatsApp: código do país + DDD + número, só dígitos
+const WHATSAPP_NUMERO="5518981381652";
+const waLink=t=>`https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(t)}`;
+document.querySelectorAll('[data-wa]').forEach(a=>a.href=waLink(a.dataset.wa));
+document.getElementById('ano').textContent=new Date().getFullYear();
+
+// Janela de conversa do WhatsApp
+(()=>{
+  const btn=document.getElementById('waFloat'),chat=document.getElementById('waChat');
+  const m1=document.getElementById('waM1'),m2=document.getElementById('waM2'),typing=document.getElementById('waTyping');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let shown=false,timers=[];
+  const play=()=>{
+    const d=new Date(),h=d.getHours();
+    document.getElementById('waHello').textContent=h<5?'Boa noite!':h<12?'Bom dia!':h<18?'Boa tarde!':'Boa noite!';
+    const hm=d.toTimeString().slice(0,5);
+    chat.querySelectorAll('.wa-msg time').forEach(t=>t.textContent=hm);
+    if(shown) return; shown=true;
+    if(reduce){m1.classList.add('in');m2.classList.add('in');return}
+    const body=typing.parentElement;
+    const show=(el,ms)=>timers.push(setTimeout(()=>{typing.classList.remove('on');el.classList.add('in')},ms));
+    body.insertBefore(typing,m1);typing.classList.add('on');show(m1,700);
+    timers.push(setTimeout(()=>{body.insertBefore(typing,m2);typing.classList.add('on')},1000));show(m2,1700);
+  };
+  const open=()=>{chat.classList.add('open');chat.setAttribute('aria-hidden','false');btn.setAttribute('aria-expanded','true');btn.setAttribute('aria-label','Fechar conversa do WhatsApp');btn.classList.add('seen');play();setTimeout(()=>chat.querySelector('.wa-opts a').focus({preventScroll:true}),reduce?0:350)};
+  const close=(focusBtn)=>{chat.classList.remove('open');chat.setAttribute('aria-hidden','true');btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-label','Abrir conversa no WhatsApp');if(focusBtn)btn.focus()};
+  btn.addEventListener('click',()=>chat.classList.contains('open')?close():open());
+  document.getElementById('waBack').addEventListener('click',()=>close(true));
+  document.getElementById('waClose').addEventListener('click',()=>close(true));
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&chat.classList.contains('open'))close(true)});
+  document.addEventListener('click',e=>{if(chat.classList.contains('open')&&!chat.contains(e.target)&&!btn.contains(e.target))close()});
+})();
+const IMG="https://studioalencar.com/wp-content/uploads/2026/09/";
+const projects=[
+  ["Royal Park","Residencial","Copia-de-sala-1.png",1],
+  ["Escritório","Comercial","Copia-de-ESCRITORIO-02.png"],
+  ["Quartos","Residencial","Copia-de-QUARTO-EFRAIN.png"],
+  ["Cozinha","Residencial","002-2.png"],
+  ["Fachadas","Residencial","FACHADA-G4-ROYAL-PARK-1.png"],
+  ["Clínicas","Comercial","Copia-de-WhatsApp-Image-2026-08-05-at-13.55.22.jpeg"],
+  ["Sala de banho","Residencial","SALA-DE-BANHO-03-1.png",1],
+  ["Banheiros","Residencial","FINAL-14-2.jpg"],
+  ["Brisas do Monte","Residencial","SALA-BRISAS-DO-MONTE-1.png"],
+];
+// Portfólio: carrossel 3D (coverflow) com filtro Todos / Residencial / Comercial
+(()=>{
+  const stage=document.getElementById('cfStage'),track=document.getElementById('cfTrack');
+  const tTitle=document.getElementById('cfTitle'),tTag=document.getElementById('cfTag'),tNum=document.getElementById('cfNum');
+  const TILT=12,SIDE_TILT=6,DEPTH=240,SCALE_STEP=.16,MOVE=600;
+  let list=projects,active=0,locked=false,cards=[],geo={};
+
+  const lock=()=>{locked=true;setTimeout(()=>locked=false,MOVE)};
+  const measure=()=>{
+    const w=stage.clientWidth,mobile=w<640;
+    const cw=Math.round(mobile?w*.74:Math.min(600,w*.46)),ch=Math.round(cw*.75);
+    geo={cw,ch,gap:cw*(mobile?.5:.62),maxVis:mobile?1:2};
+    stage.style.setProperty('--cw',cw+'px');stage.style.setProperty('--ch',ch+'px');
+    stage.style.setProperty('--cf-h',(ch+(mobile?40:90))+'px');
+  };
+  const render=()=>{
+    const n=list.length;
+    cards.forEach((el,i)=>{
+      let rel=i-active;
+      if(rel>n/2)rel-=n; if(rel<-n/2)rel+=n;
+      const ax=Math.abs(rel),vis=ax<=geo.maxVis,sc=Math.max(.4,1-ax*SCALE_STEP);
+      el.style.transform=`translate(-50%,-50%) translateX(${rel*geo.gap}px) translateZ(${-ax*DEPTH}px) rotateY(${-rel*TILT}deg) rotateZ(${rel*SIDE_TILT}deg) scale(${sc})`;
+      el.style.opacity=vis?1:0;
+      el.style.pointerEvents=vis?'auto':'none';
+      el.classList.toggle('active',rel===0);
+      el.tabIndex=vis?0:-1;
+      el.setAttribute('aria-hidden',!vis);
+      el.setAttribute('aria-current',rel===0?'true':'false');
+    });
+    const [t,c]=list[active];
+    tTitle.textContent=t;tTag.textContent=c;
+    tNum.textContent=String(active+1).padStart(2,'0')+' / '+String(n).padStart(2,'0');
+  };
+  const go=i=>{const n=list.length;active=((i%n)+n)%n;render()};
+  const step=d=>{if(locked)return;lock();go(active+d)};
+  const build=()=>{
+    track.innerHTML=list.map(([t,c,f],i)=>`<button type="button" class="cf-card" data-i="${i}" aria-label="${t} — ${c}"><img src="${IMG+f}" alt="Projeto ${t} — ${c.toLowerCase()}" loading="${i<3?'eager':'lazy'}" draggable="false"></button>`).join('');
+    cards=[...track.children];
+    cards.forEach(el=>el.addEventListener('click',()=>{
+      if(locked)return;lock();
+      const i=+el.dataset.i;go(i===active?active+1:i);
+    }));
+    render();
+  };
+
+  document.getElementById('cfPrev').addEventListener('click',()=>step(-1));
+  document.getElementById('cfNext').addEventListener('click',()=>step(1));
+  stage.addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight'){e.preventDefault();step(1)}
+    else if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}
+  });
+  // Arrastar / deslizar no celular
+  let x0=null,dragged=false;
+  stage.addEventListener('pointerdown',e=>{x0=e.clientX;dragged=false});
+  stage.addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>40){dragged=true;step(dx<0?1:-1)}});
+  stage.addEventListener('pointercancel',()=>{x0=null});
+  // Um arraste não conta como clique no cartão
+  track.addEventListener('click',e=>{if(dragged){e.stopPropagation();dragged=false}},true);
+
+  document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    const f=b.dataset.f;
+    list=f==='all'?projects:projects.filter(p=>p[1]===f);
+    active=0;build();
+  }));
+
+  addEventListener('resize',()=>{measure();render()});
+  measure();build();
+})();
+
+// Hero: vídeo "da planta ao lar" acompanhando a rolagem
+(()=>{
+  const hero=document.getElementById('home'),vid=document.getElementById('heroVideo');
+  const sL=document.getElementById('scrimLight'),sD=document.getElementById('scrimDark');
+  const chapters=[...document.querySelectorAll('.hero-copy .chapter')].map(el=>({el,a:+el.dataset.a,b:+el.dataset.b,c:+el.dataset.c,d:+el.dataset.d,live:el.classList.contains('live')}));
+  const prog=document.getElementById('heroProgress'),bar=document.getElementById('heroBar'),step=document.getElementById('heroStep');
+  const STEPS=[[0,'01 / Planta'],[.1,'02 / Estrutura'],[.5,'03 / Seu lar']];
+  // Parte da rolagem em que o vídeo corre (o resto é pausa no último quadro, para o capítulo final)
+  const VIDEO_END=.86;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const SRC='video/hero-cinematico-scroll.mp4';
+  const ss=(a,b,x)=>{const t=Math.min(Math.max((x-a)/(b-a),0),1);return t*t*(3-2*t)};
+  if(reduce){return}
+  // Aberto direto do computador (file://): o navegador bloqueia fetch, então carrega o arquivo direto.
+  // Num site publicado: baixa o vídeo inteiro para a memória, o que deixa avançar/voltar instantâneo.
+  const direct=()=>{if(!vid.src){vid.src=SRC;vid.load()}};
+  if(location.protocol==='file:'){direct()}
+  else{fetch(SRC).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.blob()})
+    .then(b=>{vid.src=URL.createObjectURL(b);vid.load()})
+    .catch(e=>{console.warn('[hero] vídeo via memória falhou, usando arquivo direto:',e.message);direct()})}
+  let dur=0,cur=0,active=true;
+  const show=()=>vid.classList.add('ready');
+  vid.addEventListener('loadedmetadata',()=>{dur=vid.duration;vid.currentTime=0.001});
+  vid.addEventListener('seeked',show,{once:true});
+  vid.addEventListener('loadeddata',show,{once:true});
+  vid.addEventListener('error',()=>console.error('[hero] não foi possível carregar',SRC,vid.error&&vid.error.code));
+  // iOS: "destrava" a decodificação no primeiro toque
+  addEventListener('touchstart',()=>{const p=vid.play();if(p)p.then(()=>vid.pause()).catch(()=>{})},{once:true,passive:true});
+  new IntersectionObserver(([e])=>{active=e.isIntersecting;if(active)requestAnimationFrame(loop)}).observe(hero);
+  let lastStep='',lastDark=null;
+  function loop(){
+    if(!active)return;
+    const r=hero.getBoundingClientRect(),track=r.height-innerHeight;
+    const p=Math.min(Math.max(-r.top/track,0),1);
+    if(dur){
+      const target=Math.min(p/VIDEO_END,1)*(dur-.05);
+      cur+=(target-cur)*.14; // suavização: o vídeo "desliza" até a posição da rolagem
+      if(Math.abs(target-cur)<.004)cur=target;
+      if(!vid.seeking&&Math.abs(vid.currentTime-cur)>.015)vid.currentTime=cur;
+    }
+    // Capítulos: entram com fade + leve subida + foco (blur→nítido) e saem subindo
+    for(const ch of chapters){
+      const inn=ch.a<0?1:ss(ch.a,ch.b,p),out=ss(ch.c,ch.d,p),o=inn*(1-out);
+      ch.el.style.opacity=o;
+      ch.el.style.transform=`translateY(${((1-inn)*40-out*40).toFixed(1)}px)`;
+      ch.el.style.filter=o>.98?'none':`blur(${((1-o)*6).toFixed(1)}px)`;
+      const on=o>.5;
+      if(on!==ch.on){ch.on=on;ch.el.classList.toggle('live',on);ch.el.toggleAttribute('inert',!on)}
+    }
+    sL.style.opacity=1-ss(.47,.54,p);
+    sD.style.opacity=ss(.5,.58,p);
+    const dark=p>.52;
+    if(dark!==lastDark){prog.classList.toggle('on-dark',dark);lastDark=dark}
+    const s=STEPS.filter(x=>p>=x[0]).pop()[1];
+    if(s!==lastStep){step.textContent=s;lastStep=s}
+    bar.style.width=(p*100).toFixed(2)+'%';
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+
+// Nav
+const nav=document.getElementById('nav'),mb=document.getElementById('menuBtn');
+const onScroll=()=>{nav.classList.toggle('solid',scrollY>window.innerHeight*.75||nav.classList.contains('open'))};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o);onScroll()});
+document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');mb.setAttribute('aria-expanded',false);onScroll()}));
+
+// Processo: etapas passam uma a uma conforme a rolagem
+(()=>{
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const sec=document.getElementById('processo'),rail=document.getElementById('procRail'),count=document.getElementById('procCount');
+  const steps=[...sec.querySelectorAll('.step')],n=steps.length;
+  sec.classList.add('proc-on');
+  rail.insertAdjacentHTML('beforeend',steps.map((s,i)=>`<li><button type="button"><span>${String(i+1).padStart(2,'0')}</span>${s.querySelector('h3').textContent}</button></li>`).join(''));
+  const items=[...rail.querySelectorAll('li')],fill=rail.querySelector('i');
+  const HOLD=.07; // pequena pausa no início e no fim
+  const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+  const range=()=>sec.offsetHeight-innerHeight;
+  const target=()=>clamp((-sec.getBoundingClientRect().top/range()-HOLD)/(1-2*HOLD),0,1)*(n-1);
+  items.forEach((li,i)=>li.querySelector('button').addEventListener('click',()=>{
+    scrollTo({top:sec.offsetTop+(HOLD+(i/(n-1))*(1-2*HOLD))*range()+2,behavior:'smooth'});
+  }));
+  let pos=target(),raf=0,last=-1;
+  const draw=()=>{
+    const h=steps[0].offsetHeight;
+    steps.forEach((s,i)=>{
+      const rel=i-pos;
+      let y,o,sc;
+      // Próximo cartão sobe por cima (opaco); os anteriores recuam e ficam empilhados atrás
+      if(rel<=0){ y=Math.max(rel,-2.2)*18; sc=1+Math.max(rel,-2.2)*.045; o=clamp(2.2+rel,0,1); }
+      else { y=rel*h*.92; sc=1; o=clamp((1.6-rel)/.6,0,1); }
+      s.style.transform=`translateY(calc(-50% + ${y.toFixed(1)}px)) scale(${sc.toFixed(3)})`;
+      s.style.opacity=o.toFixed(3);
+      s.style.zIndex=i+1;
+      s.style.filter=rel<0?`brightness(${(1+rel*.06).toFixed(3)})`:'none';
+      s.classList.toggle('on',Math.abs(rel)<.5);
+      s.setAttribute('aria-hidden',Math.abs(rel)>=.5);
+    });
+    const cur=Math.round(pos);
+    if(cur!==last){ last=cur; items.forEach((li,i)=>li.classList.toggle('on',i===cur)); count.textContent=String(cur+1).padStart(2,'0')+' / '+String(n).padStart(2,'0'); }
+    fill.style.height=`calc(${(pos/(n-1))*100}% - ${(pos/(n-1))*12}px)`;
+  };
+  const tick=()=>{
+    const t=target(); pos+=(t-pos)*.16;
+    if(Math.abs(t-pos)<.001) pos=t;
+    draw();
+    raf=pos===t?0:requestAnimationFrame(tick);
+  };
+  const kick=()=>{ if(!raf) raf=requestAnimationFrame(tick); };
+  addEventListener('scroll',kick,{passive:true});
+  addEventListener('resize',kick);
+  draw();
+})();
+
+// Reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(el.classList.contains('step')||el.classList.contains('proj')?(i%3)*80:0)+'ms';io.observe(el)});
+
+// Counters
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);
+  const el=e.target,end=+el.dataset.count,t0=performance.now();
+  const tick=t=>{const p=Math.min((t-t0)/1400,1);el.textContent='+'+Math.round(end*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}),{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+
+// Scroll-highlight text
+const st=document.getElementById('scrollText');
+st.innerHTML=st.textContent.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ');
+const words=st.querySelectorAll('.w');
+const hl=()=>{const r=st.getBoundingClientRect(),vh=innerHeight;const p=Math.min(Math.max((vh*.85-r.top)/(r.height+vh*.35),0),1);const n=Math.round(p*words.length);words.forEach((w,i)=>w.classList.toggle('on',i<n))};
+addEventListener('scroll',hl,{passive:true});hl();
+
+// Form
+const form=document.getElementById('form');
+form.addEventListener('submit',e=>{
+  e.preventDefault();let ok=true,first;
+  form.querySelectorAll('[required]').forEach(f=>{
+    const fld=f.closest('.field'),err=fld.querySelector('.err');let m='';
+    if(!f.value.trim())m='Campo obrigatório.';
+    else if(f.type==='tel'&&f.value.replace(/\D/g,'').length<10)m='Informe um número com DDD.';
+    fld.classList.toggle('invalid',!!m);err.textContent=m;f.setAttribute('aria-invalid',!!m);
+    if(m){ok=false;first=first||f}
+  });
+  if(!ok){first.focus();return}
+  const v=n=>form.elements[n].value.trim();
+  const linhas=[
+    'Olá, Mariana! Vim pelo site e gostaria de um orçamento.','',
+    `*Nome:* ${v('nome')}`,
+    `*WhatsApp:* ${v('tel')}`,
+    `*Serviço:* ${v('servico')}`,
+    v('cidade')&&`*Cidade:* ${v('cidade')}`,
+    v('msg')&&`*Sobre o imóvel:* ${v('msg')}`
+  ].filter(l=>l!==''&&l!==false);
+  linhas.splice(1,0,'');
+  window.open(waLink(linhas.join('\n')),'_blank','noopener');
+  document.getElementById('ok').style.display='block';form.reset();
+});
+document.getElementById('tel').addEventListener('input',e=>{
+  let v=e.target.value.replace(/\D/g,'').slice(0,11);
+  e.target.value=v.length>6?`(${v.slice(0,2)}) ${v.slice(2,v.length-4)}-${v.slice(-4)}`:v.length>2?`(${v.slice(0,2)}) ${v.slice(2)}`:v;
+});
+</script>
+</body>
+</html>
